@@ -1,0 +1,7 @@
+# Casos de teste da Tarefa 3, usados pelo run.sh (mesma numeração em todas as tarefas).
+# Preparo: gerar dados, validar a Tarefa 1 e limpar pela Tarefa 2.
+# No caso3 o CSV limpo não deve ser criado e a última instrução "; true" mantém o preparo concluído.
+caso1 | python3 scripts/gerar_dados_teste.py caso1 && python3 scripts/validar_planilha.py dados/vendas.csv -o saidas/relatorio_qualidade.md && python3 scripts/limpar_vendas.py dados/vendas.csv -o saidas/vendas_limpas.csv --log saidas/log_limpeza.md --relatorio saidas/relatorio_qualidade.md | saidas/kpis.json
+caso2 | python3 scripts/gerar_dados_teste.py caso2 && python3 scripts/validar_planilha.py dados/vendas.csv -o saidas/relatorio_qualidade.md && python3 scripts/limpar_vendas.py dados/vendas.csv -o saidas/vendas_limpas.csv --log saidas/log_limpeza.md --relatorio saidas/relatorio_qualidade.md | saidas/kpis.json
+caso3 | python3 scripts/gerar_dados_teste.py caso3 ; python3 scripts/validar_planilha.py dados/vendas.csv -o saidas/relatorio_qualidade.md ; python3 scripts/limpar_vendas.py dados/vendas.csv -o saidas/vendas_limpas.csv --log saidas/log_limpeza.md --relatorio saidas/relatorio_qualidade.md ; true |
+caso4 | python3 scripts/gerar_dados_teste.py caso4 && python3 scripts/validar_planilha.py dados/vendas.csv -o saidas/relatorio_qualidade.md && python3 scripts/limpar_vendas.py dados/vendas.csv -o saidas/vendas_limpas.csv --log saidas/log_limpeza.md --relatorio saidas/relatorio_qualidade.md | saidas/kpis.json
