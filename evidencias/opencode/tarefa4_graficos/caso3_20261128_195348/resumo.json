@@ -1,0 +1,22 @@
+{
+  "plataforma": "opencode",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa4_graficos",
+  "caso": "caso3",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 3,
+  "tokens_entrada": 7659,
+  "tokens_saida": 116,
+  "tokens_raciocinio": 406,
+  "tokens_cache": 0,
+  "erros_429": 1,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 0,
+  "duracao_s": "18.5",
+  "evidencias": "evidencias\\opencode\\tarefa4_graficos\\caso3_20261128_195348",
+  "resposta_final": "ERRO: [Errno 2] No such file or directory: 'saidas\\\\kpis.json' I do not have access to the generated images. Visual verification of the graphs must be done by a human."
+}

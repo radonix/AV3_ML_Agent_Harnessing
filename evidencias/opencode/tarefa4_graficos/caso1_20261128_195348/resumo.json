@@ -1,0 +1,22 @@
+{
+  "plataforma": "opencode",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa4_graficos",
+  "caso": "caso1",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 3,
+  "tokens_entrada": 3475,
+  "tokens_saida": 144,
+  "tokens_raciocinio": 322,
+  "tokens_cache": 4608,
+  "erros_429": 0,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 0,
+  "duracao_s": "7.6",
+  "evidencias": "evidencias\\opencode\\tarefa4_graficos\\caso1_20261128_195348",
+  "resposta_final": "Gr�ficos: 4/4 gravados em saidas/graficos Verifica��o: 21/21 OK Eu não consigo visualizar as imagens, então a conferência visual cabe a uma pessoa."
+}

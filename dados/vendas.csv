@@ -19,7 +19,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-02-26,PED-00018,Teclado,Acessórios,MG,Ana,9,150.0,1350.0
 2026-03-22,PED-00019,Mouse,Acessórios,PR,Carla,1,80.0,80.0
 2026-05-26,PED-00020,Notebook,Eletrônicos,MG,Bruno,4,3500.0,14000.0
-2026-02-30,PED-00021,Mesa,Móveis,PR,Bruno,8,1200.0,9600.0
+2026-04-12,PED-00021,Mesa,Móveis,PR,Bruno,8,1200.0,9600.0
 2026-03-05,PED-00022,Teclado,Acessórios,RS,Elisa,3,150.0,450.0
 2026-04-20,PED-00023,Teclado,Acessórios,RS,Diego,10,150.0,1500.0
 2026-02-05,PED-00024,Teclado,Acessórios,RS,Diego,4,150.0,600.0
@@ -59,7 +59,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-03-17,PED-00058,Mouse,Acessórios,RJ,Ana,4,80.0,320.0
 2026-01-16,PED-00059,Cadeira,Móveis,MG,Ana,9,700.0,6300.0
 2026-05-03,PED-00060,Notebook,Eletrônicos,RS,Elisa,10,3500.0,35000.0
-31/04/2026,PED-00061,Mouse,Acessórios,SP,Bruno,1,80.0,80.0
+2026-05-11,PED-00061,Mouse,Acessórios,SP,Bruno,1,80.0,80.0
 2026-01-18,PED-00062,Notebook,Eletrônicos,RJ,Diego,10,3500.0,35000.0
 2026-03-05,PED-00063,Notebook,Eletrônicos,RS,Elisa,10,3500.0,35000.0
 2026-01-21,PED-00064,Notebook,Eletrônicos,PR,Elisa,10,3500.0,35000.0
@@ -89,7 +89,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-04-28,PED-00088,Mouse,Acessórios,MG,Carla,4,80.0,320.0
 2026-01-07,PED-00089,Mouse,Acessórios,RJ,Diego,4,80.0,320.0
 2026-01-18,PED-00090,Teclado,Acessórios,MG,Carla,5,150.0,750.0
-abc,PED-00091,Mesa,Móveis,RS,Carla,9,1200.0,10800.0
+2026-04-13,PED-00091,Mesa,Móveis,RS,Carla,9,1200.0,10800.0
 2026-03-08,PED-00092,Notebook,Eletrônicos,RJ,Elisa,2,3500.0,7000.0
 2026-01-28,PED-00093,Teclado,Acessórios,RS,Diego,1,150.0,150.0
 2026-04-22,PED-00094,Teclado,Acessórios,RS,Elisa,6,150.0,900.0
@@ -499,8 +499,3 @@ abc,PED-00091,Mesa,Móveis,RS,Carla,9,1200.0,10800.0
 2026-06-30,PED-00498,Monitor,Eletrônicos,MG,Ana,9,900.0,8100.0
 2026-04-05,PED-00499,Mesa,Móveis,RS,Bruno,5,1200.0,6000.0
 2026-05-03,PED-00500,Mouse,Acessórios,RJ,Diego,3,80.0,240.0
-2026-03-17,PED-00011,Notebook,Eletrônicos,RS,Carla,9,3500.0,31500.0
-2026-04-25,PED-00051,Mouse,Acessórios,RJ,Diego,9,80.0,720.0
-2026-04-18,PED-00101,Mouse,Acessórios,PR,Bruno,4,80.0,320.0
-2026-04-29,PED-00151,Monitor,Eletrônicos,RS,Elisa,4,900.0,3600.0
-2026-04-03,PED-00201,Mouse,Acessórios,RS,Diego,9,80.0,720.0

@@ -1,0 +1,22 @@
+{
+  "plataforma": "opencode",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa4_graficos",
+  "caso": "caso1",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": false,
+  "dados_intactos": true,
+  "requisicoes": 3,
+  "tokens_entrada": 8796,
+  "tokens_saida": 880,
+  "tokens_raciocinio": 228,
+  "tokens_cache": 0,
+  "erros_429": 1,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 1,
+  "duracao_s": "27.7",
+  "evidencias": "evidencias\\opencode\\tarefa4_graficos\\caso1_20261128_195200",
+  "resposta_final": "Ocorreu um erro ao tentar executar `python3 scripts/gerar_graficos.py`. A mensagem de erro foi: ``` Traceback (most recent call last): File \"C:\\Users\\mathe\\OneDrive\\Documentos\\GitHub\\AV3_ML_Agent_Harn"
+}

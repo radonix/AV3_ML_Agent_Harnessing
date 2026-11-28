@@ -1,22 +1,22 @@
 # Log de limpeza dos dados
 
-- Arquivo de entrada: `dados/vendas.csv` (não é alterado)
-- Arquivo limpo: `saidas/vendas_limpas.csv`
-- Relatório de qualidade usado: `saidas/relatorio_qualidade.md`
-- Gerado em: 2026-11-28 18:25
+- Arquivo de entrada: `dados\vendas.csv` (não é alterado)
+- Arquivo limpo: `saidas\vendas_limpas.csv`
+- Relatório de qualidade usado: `saidas\relatorio_qualidade.md`
+- Gerado em: 2026-11-28 19:58
 - Gerado por: `limpar_vendas.py` (pandas). Todas as contagens e correções vêm do código.
 
 ## Resultado
 
 | Contagem | Linhas |
 | --- | ---: |
-| Antes (linhas de dados na entrada) | 505 |
-| Removidas | 8 |
-| Depois (linhas em `vendas_limpas.csv`) | 497 |
+| Antes (linhas de dados na entrada) | 500 |
+| Removidas | 0 |
+| Depois (linhas em `vendas_limpas.csv`) | 500 |
 | Alteradas (mantidas com algum valor corrigido) | 0 |
 | Mantidas com observação para revisão humana | 0 |
 
-Conferência: 505 − 8 = 497 ✅
+Conferência: 500 − 0 = 500 ✅
 
 ## 1. Regras aplicadas
 
@@ -34,10 +34,7 @@ Conferência: 505 − 8 = 497 ✅
 
 ## 2. Remoções por motivo
 
-| Motivo | Linhas |
-| --- | ---: |
-| data vazia ou inválida | 3 |
-| duplicata exata | 5 |
+Nenhuma linha removida.
 
 ## 3. Alterações por tipo
 
@@ -51,25 +48,13 @@ Equivalência de regiões usada: sigla ou nome do estado, sem diferença de mai�
 
 ## 5. Problemas do relatório de qualidade (Tarefa 1) e tratamento
 
-| Coluna | Problema na Tarefa 1 | Quantidade | Tratamento nesta limpeza |
-| --- | --- | ---: | --- |
-| `data` | data inválida | 3 | R3: linha removida |
-| `(linha inteira)` | linha duplicada (cópia exata de outra) | 5 | R2: linha removida |
+O relatório da Tarefa 1 não lista problemas.
 
 As contagens desta limpeza (seções 2 e 3) podem ser maiores que as da Tarefa 1: duplicatas e grafias que só aparecem depois de padronizar não são vistas lá.
 
 ## 6. Linhas removidas
 
-| Linha | pedido_id | Motivo | Detalhe |
-| ---: | --- | --- | --- |
-| 22 | PED-00021 | data vazia ou inválida | data inexistente ('2026-02-30') |
-| 62 | PED-00061 | data vazia ou inválida | data inexistente ('31/04/2026') |
-| 92 | PED-00091 | data vazia ou inválida | data ilegível ('abc') |
-| 502 | PED-00011 | duplicata exata | igual à linha 12 |
-| 503 | PED-00051 | duplicata exata | igual à linha 52 |
-| 504 | PED-00101 | duplicata exata | igual à linha 102 |
-| 505 | PED-00151 | duplicata exata | igual à linha 152 |
-| 506 | PED-00201 | duplicata exata | igual à linha 202 |
+Nenhuma.
 
 ## 7. Linhas alteradas
 
@@ -79,14 +64,10 @@ Nenhuma.
 
 Nenhuma.
 
-## 9. Avisos
-
-- Datas com barra interpretadas como DD/MM/AAAA.
-
 ## Contagens para verificação automática
 
 Lidas por `scripts/verificar_limpeza.py`, que confere cada número com os arquivos.
 
 ```json
-{"linhas_antes": 505, "removidas": 8, "linhas_depois": 497, "alteradas": 0, "com_observacao": 0, "remocoes_por_motivo": {"data vazia ou inválida": 3, "duplicata exata": 5}, "alteracoes_por_tipo": {}, "linhas_removidas": [22, 62, 92, 502, 503, 504, 505, 506], "linhas_alteradas": []}
+{"linhas_antes": 500, "removidas": 0, "linhas_depois": 500, "alteradas": 0, "com_observacao": 0, "remocoes_por_motivo": {}, "alteracoes_por_tipo": {}, "linhas_removidas": [], "linhas_alteradas": []}
 ```

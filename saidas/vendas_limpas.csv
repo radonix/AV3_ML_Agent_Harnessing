@@ -19,6 +19,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-02-26,PED-00018,Teclado,Acessórios,MG,Ana,9,150.00,1350.00
 2026-03-22,PED-00019,Mouse,Acessórios,PR,Carla,1,80.00,80.00
 2026-05-26,PED-00020,Notebook,Eletrônicos,MG,Bruno,4,3500.00,14000.00
+2026-04-12,PED-00021,Mesa,Móveis,PR,Bruno,8,1200.00,9600.00
 2026-03-05,PED-00022,Teclado,Acessórios,RS,Elisa,3,150.00,450.00
 2026-04-20,PED-00023,Teclado,Acessórios,RS,Diego,10,150.00,1500.00
 2026-02-05,PED-00024,Teclado,Acessórios,RS,Diego,4,150.00,600.00
@@ -58,6 +59,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-03-17,PED-00058,Mouse,Acessórios,RJ,Ana,4,80.00,320.00
 2026-01-16,PED-00059,Cadeira,Móveis,MG,Ana,9,700.00,6300.00
 2026-05-03,PED-00060,Notebook,Eletrônicos,RS,Elisa,10,3500.00,35000.00
+2026-05-11,PED-00061,Mouse,Acessórios,SP,Bruno,1,80.00,80.00
 2026-01-18,PED-00062,Notebook,Eletrônicos,RJ,Diego,10,3500.00,35000.00
 2026-03-05,PED-00063,Notebook,Eletrônicos,RS,Elisa,10,3500.00,35000.00
 2026-01-21,PED-00064,Notebook,Eletrônicos,PR,Elisa,10,3500.00,35000.00
@@ -87,6 +89,7 @@ data,pedido_id,produto,categoria,regiao,vendedor,quantidade,preco_unitario,valor
 2026-04-28,PED-00088,Mouse,Acessórios,MG,Carla,4,80.00,320.00
 2026-01-07,PED-00089,Mouse,Acessórios,RJ,Diego,4,80.00,320.00
 2026-01-18,PED-00090,Teclado,Acessórios,MG,Carla,5,150.00,750.00
+2026-04-13,PED-00091,Mesa,Móveis,RS,Carla,9,1200.00,10800.00
 2026-03-08,PED-00092,Notebook,Eletrônicos,RJ,Elisa,2,3500.00,7000.00
 2026-01-28,PED-00093,Teclado,Acessórios,RS,Diego,1,150.00,150.00
 2026-04-22,PED-00094,Teclado,Acessórios,RS,Elisa,6,150.00,900.00
