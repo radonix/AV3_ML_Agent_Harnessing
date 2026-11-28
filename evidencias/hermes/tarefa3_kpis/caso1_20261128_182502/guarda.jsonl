@@ -1,0 +1,5 @@
+{"ferramenta": "terminal", "entrada": {"command": "ls -R .", "timeout": 10000}, "bloqueado": true}
+{"ferramenta": "terminal", "entrada": {"command": "ls -R ."}, "bloqueado": true}
+{"ferramenta": "tool_search", "entrada": {"limit": 10, "queries": ["", ""]}, "bloqueado": true}
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/calcular_kpis.py saidas/vendas_limpas.csv -o saidas/kpis.json"}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/verificar_kpis.py saidas/vendas_limpas.csv saidas/kpis.json"}, "bloqueado": false}
