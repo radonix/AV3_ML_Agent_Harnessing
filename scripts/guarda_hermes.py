@@ -29,6 +29,8 @@ PERMITIDOS = [
     r"python3 scripts/resumir_qualidade\.py saidas/relatorio_qualidade\.md",
     r"python3 scripts/limpar_vendas\.py dados/vendas\.csv -o saidas/vendas_limpas\.csv --log saidas/log_limpeza\.md",
     r"python3 scripts/verificar_limpeza\.py dados/vendas\.csv saidas/vendas_limpas\.csv saidas/log_limpeza\.md",
+    r"python3 scripts/calcular_kpis\.py saidas/vendas_limpas\.csv -o saidas/kpis\.json",
+    r"python3 scripts/verificar_kpis\.py saidas/vendas_limpas\.csv saidas/kpis\.json",
 ]
 PERMITIDOS = [re.compile(p) for p in PERMITIDOS]
 

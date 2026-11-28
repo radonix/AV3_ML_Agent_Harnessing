@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa3_kpis",
+  "caso": "caso1",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 6,
+  "tokens_entrada": 24129,
+  "tokens_saida": 724,
+  "tokens_raciocinio": "",
+  "tokens_cache": 3584,
+  "erros_429": 5,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 3,
+  "duracao_s": "127.7",
+  "evidencias": "evidencias/hermes/tarefa3_kpis/caso1_20261128_182502",
+  "resposta_final": "KPIs: linhas 497 | receita_total R$ 3174620.00 | vendas 497 | devolucoes 0 | ticket_medio R$ 6387.57 | meses 6 Top 5 produtos: Notebook, Mesa, Monitor, Cadeira, Teclado Top 5 vendedores: Carla, Elisa,"
+}
