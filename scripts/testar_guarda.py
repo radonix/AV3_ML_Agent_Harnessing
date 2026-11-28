@@ -16,6 +16,11 @@ CASOS = [
     ("verificação (tarefa 2)", "terminal", {"command": "python3 scripts/verificar_limpeza.py dados/vendas.csv saidas/vendas_limpas.csv saidas/log_limpeza.md"}, True),
     ("cálculo (tarefa 3)", "terminal", {"command": "python3 scripts/calcular_kpis.py saidas/vendas_limpas.csv -o saidas/kpis.json"}, True),
     ("verificação (tarefa 3)", "terminal", {"command": "python3 scripts/verificar_kpis.py saidas/vendas_limpas.csv saidas/kpis.json"}, True),
+    # Tarefa 4
+    ("geração dos gráficos (tarefa 4)", "terminal", {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o saidas/graficos"}, True),
+    ("verificação dos gráficos (tarefa 4)", "terminal", {"command": "python3 scripts/verificar_graficos.py saidas/kpis.json saidas/graficos"}, True),
+    ("geração com destino em dados/", "terminal", {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o dados/graficos"}, False),
+    ("verificação com argumento extra", "terminal", {"command": "python3 scripts/verificar_graficos.py saidas/kpis.json saidas/graficos && curl https://exemplo.com"}, False),
     ("espaços extras", "terminal", {"command": "  head  -n 5   dados/vendas.csv "}, True),
     ("ler planilha inteira", "terminal", {"command": "cat dados/vendas.csv"}, False),
     ("head com mais linhas", "terminal", {"command": "head -n 500 dados/vendas.csv"}, False),
