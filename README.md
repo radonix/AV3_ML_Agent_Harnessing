@@ -13,6 +13,8 @@ Agentes em sequência para gerar relatórios de vendas (a saída de um é a entr
 - `scripts/`: scripts das tarefas, gerador de dados de teste, coleta de métricas e testes.
 - `scripts/calcular_kpis.py`, `scripts/verificar_kpis.py`, `scripts/testar_kpis.py`: cálculo, verificação independente e testes offline da Tarefa 3.
 - `prompts/tarefa3_kpis_plataformas.md` e `casos/tarefa3_kpis.txt`: instrução e casos da Tarefa 3.
+- `scripts/gerar_graficos.py`, `scripts/verificar_graficos.py`, `scripts/testar_graficos.py`: geração, verificação independente e testes offline da Tarefa 4.
+- `prompts/tarefa4_graficos_plataformas.md` e `casos/tarefa4_graficos.txt`: instrução e casos da Tarefa 4.
 - `gabaritos/`: resultado esperado da limpeza (Tarefa 2) em cada caso.
 - `dados/`: planilha de entrada, somente leitura durante as execuções. `saidas/`: tudo que os agentes produzem.
 - `evidencias/<plataforma>/<tarefa>/<caso>_<data>/` e `evidencias/resumos/`: registros de cada execução.
