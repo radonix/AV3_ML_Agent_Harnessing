@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa5_relatorio",
+  "caso": "caso3",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 3,
+  "tokens_entrada": 11975,
+  "tokens_saida": 274,
+  "tokens_raciocinio": "",
+  "tokens_cache": 9984,
+  "erros_429": 0,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 1,
+  "duracao_s": "16.0",
+  "evidencias": "evidencias/hermes/tarefa5_relatorio/caso3_20261129_100006",
+  "resposta_final": "ERRO: entrada inexistente ou inválida: [Errno 2] No such file or directory: 'saidas/kpis.json' Aguardando aprovação humana"
+}

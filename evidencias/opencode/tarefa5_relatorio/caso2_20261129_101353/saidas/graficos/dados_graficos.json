@@ -1,0 +1,138 @@
+{
+  "receita_por_mes.png": {
+    "tipo": "linha",
+    "titulo": "Receita por mês",
+    "eixo_x": "Mês",
+    "eixo_y": "Receita (R$)",
+    "rotulos": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06"
+    ],
+    "valores": [
+      604110.0,
+      456740.0,
+      664860.0,
+      441980.0,
+      35562150.0,
+      432320.0
+    ],
+    "limite_inferior_valor": 0.0,
+    "ydata": [
+      604110.0,
+      456740.0,
+      664860.0,
+      441980.0,
+      35562150.0,
+      432320.0
+    ]
+  },
+  "receita_por_regiao.png": {
+    "tipo": "barras_verticais",
+    "titulo": "Receita por região",
+    "eixo_x": "Região",
+    "eixo_y": "Receita (R$)",
+    "rotulos": [
+      "SP",
+      "RS",
+      "PR",
+      "RJ",
+      "MG"
+    ],
+    "valores": [
+      35505060.0,
+      814060.0,
+      745750.0,
+      580300.0,
+      516990.0
+    ],
+    "limite_inferior_valor": 0.0,
+    "larguras_barras": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "alturas_barras": [
+      35505060.0,
+      814060.0,
+      745750.0,
+      580300.0,
+      516990.0
+    ]
+  },
+  "receita_por_vendedor.png": {
+    "tipo": "barras_verticais",
+    "titulo": "Receita por vendedor",
+    "eixo_x": "Vendedor",
+    "eixo_y": "Receita (R$)",
+    "rotulos": [
+      "Diego",
+      "Carla",
+      "Elisa",
+      "Ana",
+      "Bruno"
+    ],
+    "valores": [
+      35532280.0,
+      736910.0,
+      720920.0,
+      599270.0,
+      572780.0
+    ],
+    "limite_inferior_valor": 0.0,
+    "larguras_barras": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "alturas_barras": [
+      35532280.0,
+      736910.0,
+      720920.0,
+      599270.0,
+      572780.0
+    ]
+  },
+  "top5_produtos.png": {
+    "tipo": "barras_horizontais",
+    "titulo": "Top 5 produtos por receita",
+    "eixo_x": "Receita (R$)",
+    "eixo_y": "Produto",
+    "rotulos": [
+      "Notebook",
+      "Mesa",
+      "Monitor",
+      "Cadeira",
+      "Teclado"
+    ],
+    "valores": [
+      36711500.0,
+      644400.0,
+      367200.0,
+      326200.0,
+      70200.0
+    ],
+    "limite_inferior_valor": 0.0,
+    "larguras_barras": [
+      36711500.0,
+      644400.0,
+      367200.0,
+      326200.0,
+      70200.0
+    ],
+    "alturas_barras": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ]
+  }
+}
