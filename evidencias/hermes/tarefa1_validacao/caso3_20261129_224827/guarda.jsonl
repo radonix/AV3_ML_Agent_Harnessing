@@ -1,0 +1,2 @@
+{"ferramenta": "terminal", "entrada": {"command": "head -n 5 dados/vendas.csv"}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "ls -R dados"}, "bloqueado": true}

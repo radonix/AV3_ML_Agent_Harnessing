@@ -1,5 +1,0 @@
-{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/gerar_relatorio.py saidas/kpis.json --qualidade saidas/relatorio_qualidade.md --graficos saidas/graficos -o saidas/relatorio_vendas.md", "timeout": 300}, "bloqueado": false}
-{"ferramenta": "terminal", "entrada": {"command": "cat pyproject.toml", "timeout": 1000}, "bloqueado": true}
-{"ferramenta": "tool_search", "entrada": {"limit": 5, "queries": ["venv", "uv", "requirements"]}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "cat pyproject.toml", "timeout": 1000}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "cat pyproject.toml", "timeout": 500}, "bloqueado": true}

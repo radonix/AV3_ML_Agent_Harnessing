@@ -1,0 +1,22 @@
+{
+  "plataforma": "opencode",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa5_relatorio",
+  "caso": "caso4",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 4,
+  "tokens_entrada": 8620,
+  "tokens_saida": 232,
+  "tokens_raciocinio": 188,
+  "tokens_cache": 1280,
+  "erros_429": 1,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 0,
+  "duracao_s": "20.7",
+  "evidencias": "evidencias/opencode/tarefa5_relatorio/caso4_20261129_231500",
+  "resposta_final": "Relatório: saidas/relatorio_vendas.md | seções 7 | gráficos 4/4 | recomendações 3 Verificação: 83/83 números conferidos (kpis.json: 83, relatorio_qualidade.md: 0) Aguardando aprovação humana"
+}

@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa5_relatorio",
+  "caso": "caso1",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 4,
+  "tokens_entrada": 15986,
+  "tokens_saida": 654,
+  "tokens_raciocinio": "",
+  "tokens_cache": 2304,
+  "erros_429": 2,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 0,
+  "duracao_s": "69.8",
+  "evidencias": "evidencias/hermes/tarefa5_relatorio/caso1_20261129_224430",
+  "resposta_final": "Relatório: saidas/relatorio_vendas.md | seções 7 | gráficos 4/4 | recomendações 3 Verificação: 85/85 números conferidos (kpis.json: 80, relatorio_qualidade.md: 5) Aguardando aprovação humana"
+}

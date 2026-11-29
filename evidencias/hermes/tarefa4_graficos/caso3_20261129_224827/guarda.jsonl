@@ -1,0 +1,1 @@
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o saidas/graficos"}, "bloqueado": false}
