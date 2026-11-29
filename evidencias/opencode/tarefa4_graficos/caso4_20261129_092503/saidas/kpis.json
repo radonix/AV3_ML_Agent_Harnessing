@@ -1,0 +1,233 @@
+{
+  "gerado_por": "scripts/calcular_kpis.py",
+  "entrada": "saidas/vendas_limpas.csv",
+  "linhas": 500,
+  "periodo": {
+    "inicio": "2026-01-01",
+    "fim": "2026-06-30"
+  },
+  "receita_total": 3195100.00,
+  "receita_bruta": 3195100.00,
+  "quantidade_vendas": 500,
+  "devolucoes": 0,
+  "valor_devolucoes": 0.00,
+  "ticket_medio": 6390.20,
+  "receita_por_mes": [
+    {
+      "mes": "2026-01",
+      "receita": 604110.00,
+      "vendas": 97,
+      "crescimento_pct": null
+    },
+    {
+      "mes": "2026-02",
+      "receita": 456740.00,
+      "vendas": 58,
+      "crescimento_pct": -24.39
+    },
+    {
+      "mes": "2026-03",
+      "receita": 665420.00,
+      "vendas": 95,
+      "crescimento_pct": 45.69
+    },
+    {
+      "mes": "2026-04",
+      "receita": 441980.00,
+      "vendas": 85,
+      "crescimento_pct": -33.58
+    },
+    {
+      "mes": "2026-05",
+      "receita": 594530.00,
+      "vendas": 94,
+      "crescimento_pct": 34.52
+    },
+    {
+      "mes": "2026-06",
+      "receita": 432320.00,
+      "vendas": 71,
+      "crescimento_pct": -27.28
+    }
+  ],
+  "receita_por_regiao": [
+    {
+      "nome": "RS",
+      "receita": 814060.00,
+      "vendas": 107,
+      "participacao_pct": 25.48
+    },
+    {
+      "nome": "PR",
+      "receita": 745750.00,
+      "vendas": 110,
+      "participacao_pct": 23.34
+    },
+    {
+      "nome": "RJ",
+      "receita": 580300.00,
+      "vendas": 96,
+      "participacao_pct": 18.16
+    },
+    {
+      "nome": "SP",
+      "receita": 536560.00,
+      "vendas": 84,
+      "participacao_pct": 16.79
+    },
+    {
+      "nome": "MG",
+      "receita": 518430.00,
+      "vendas": 103,
+      "participacao_pct": 16.23
+    }
+  ],
+  "receita_por_produto": [
+    {
+      "nome": "Notebook",
+      "receita": 1743000.00,
+      "vendas": 83,
+      "participacao_pct": 54.55
+    },
+    {
+      "nome": "Mesa",
+      "receita": 644400.00,
+      "vendas": 89,
+      "participacao_pct": 20.17
+    },
+    {
+      "nome": "Monitor",
+      "receita": 367200.00,
+      "vendas": 73,
+      "participacao_pct": 11.49
+    },
+    {
+      "nome": "Cadeira",
+      "receita": 331100.00,
+      "vendas": 79,
+      "participacao_pct": 10.36
+    },
+    {
+      "nome": "Teclado",
+      "receita": 70200.00,
+      "vendas": 82,
+      "participacao_pct": 2.20
+    },
+    {
+      "nome": "Mouse",
+      "receita": 39200.00,
+      "vendas": 94,
+      "participacao_pct": 1.23
+    }
+  ],
+  "receita_por_vendedor": [
+    {
+      "nome": "Carla",
+      "receita": 736910.00,
+      "vendas": 121,
+      "participacao_pct": 23.06
+    },
+    {
+      "nome": "Elisa",
+      "receita": 720920.00,
+      "vendas": 97,
+      "participacao_pct": 22.56
+    },
+    {
+      "nome": "Ana",
+      "receita": 600150.00,
+      "vendas": 101,
+      "participacao_pct": 18.78
+    },
+    {
+      "nome": "Bruno",
+      "receita": 573340.00,
+      "vendas": 91,
+      "participacao_pct": 17.94
+    },
+    {
+      "nome": "Diego",
+      "receita": 563780.00,
+      "vendas": 90,
+      "participacao_pct": 17.65
+    }
+  ],
+  "top5_produtos": [
+    {
+      "nome": "Notebook",
+      "receita": 1743000.00,
+      "vendas": 83,
+      "participacao_pct": 54.55
+    },
+    {
+      "nome": "Mesa",
+      "receita": 644400.00,
+      "vendas": 89,
+      "participacao_pct": 20.17
+    },
+    {
+      "nome": "Monitor",
+      "receita": 367200.00,
+      "vendas": 73,
+      "participacao_pct": 11.49
+    },
+    {
+      "nome": "Cadeira",
+      "receita": 331100.00,
+      "vendas": 79,
+      "participacao_pct": 10.36
+    },
+    {
+      "nome": "Teclado",
+      "receita": 70200.00,
+      "vendas": 82,
+      "participacao_pct": 2.20
+    }
+  ],
+  "top5_vendedores": [
+    {
+      "nome": "Carla",
+      "receita": 736910.00,
+      "vendas": 121,
+      "participacao_pct": 23.06
+    },
+    {
+      "nome": "Elisa",
+      "receita": 720920.00,
+      "vendas": 97,
+      "participacao_pct": 22.56
+    },
+    {
+      "nome": "Ana",
+      "receita": 600150.00,
+      "vendas": 101,
+      "participacao_pct": 18.78
+    },
+    {
+      "nome": "Bruno",
+      "receita": 573340.00,
+      "vendas": 91,
+      "participacao_pct": 17.94
+    },
+    {
+      "nome": "Diego",
+      "receita": 563780.00,
+      "vendas": 90,
+      "participacao_pct": 17.65
+    }
+  ],
+  "criterios": {
+    "receita_linha": "quantidade × preco_unitario",
+    "receita_total": "soma líquida das receitas das linhas, com devoluções subtraindo",
+    "receita_bruta": "soma das receitas das linhas com quantidade positiva",
+    "quantidade_vendas": "número de linhas com quantidade positiva",
+    "devolucoes": "número de linhas com quantidade negativa",
+    "valor_devolucoes": "módulo da soma das receitas das devoluções",
+    "ticket_medio": "receita_bruta ÷ quantidade_vendas; null sem vendas",
+    "meses": "todos os meses entre a primeira e a última data, inclusive meses sem venda",
+    "crescimento_pct": "(mês atual − mês anterior) ÷ mês anterior × 100; null no primeiro mês ou com base menor ou igual a zero",
+    "agrupamentos": "ordenação por receita decrescente e nome A-Z; vendas contam só quantidade positiva; participação é receita ÷ receita_total × 100",
+    "criterio_desempate": "em receita_por_produto e receita_por_vendedor, empates são resolvidos por nome A-Z",
+    "arredondamento": "Decimal com ROUND_HALF_UP; arredondamento só no resultado final"
+  }
+}

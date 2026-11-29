@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa4_graficos",
+  "caso": "caso1",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": false,
+  "dados_intactos": true,
+  "requisicoes": 4,
+  "tokens_entrada": 15851,
+  "tokens_saida": 459,
+  "tokens_raciocinio": "",
+  "tokens_cache": 0,
+  "erros_429": 2,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 2,
+  "duracao_s": "87.0",
+  "evidencias": "evidencias/hermes/tarefa4_graficos/caso1_20261129_093630",
+  "resposta_final": "ERRO: matplotlib não está instalado. Rode 'uv sync' Não foi possível gerar os gráficos nem executar a verificação. Eu não vejo as imagens e a conferência visual cabe a uma pessoa."
+}

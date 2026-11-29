@@ -1,0 +1,3 @@
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o saidas/graficos", "timeout": 600}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "uv sync", "timeout": 600}, "bloqueado": true}
+{"ferramenta": "terminal", "entrada": {"command": "pip install matplotlib", "timeout": 600}, "bloqueado": true}
