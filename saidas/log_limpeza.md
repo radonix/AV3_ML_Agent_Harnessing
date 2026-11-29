@@ -3,7 +3,7 @@
 - Arquivo de entrada: `dados\vendas.csv` (não é alterado)
 - Arquivo limpo: `saidas\vendas_limpas.csv`
 - Relatório de qualidade usado: `saidas\relatorio_qualidade.md`
-- Gerado em: 2026-11-28 19:58
+- Gerado em: 2026-11-28 22:46
 - Gerado por: `limpar_vendas.py` (pandas). Todas as contagens e correções vêm do código.
 
 ## Resultado
