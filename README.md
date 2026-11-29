@@ -15,6 +15,12 @@ Agentes em sequência para gerar relatórios de vendas (a saída de um é a entr
 - `prompts/tarefa3_kpis_plataformas.md` e `casos/tarefa3_kpis.txt`: instrução e casos da Tarefa 3.
 - `scripts/gerar_graficos.py`, `scripts/verificar_graficos.py`, `scripts/testar_graficos.py`: geração, verificação independente e testes offline da Tarefa 4.
 - `prompts/tarefa4_graficos_plataformas.md` e `casos/tarefa4_graficos.txt`: instrução e casos da Tarefa 4.
+- `scripts/gerar_relatorio.py`: geração determinística do relatório executivo da Tarefa 5.
+- `scripts/verificar_numeros.py`: verificação independente de números, recomendações, imagens e aprovação.
+- `scripts/aprovar_relatorio.py`: registro da aprovação humana vinculada ao hash do relatório.
+- `scripts/testar_relatorio.py`: testes offline da Tarefa 5.
+- `prompts/tarefa5_relatorio_plataformas.md`: instrução da Tarefa 5 para OpenCode e Hermes.
+- `casos/tarefa5_relatorio.txt`: casos de execução da Tarefa 5.
 - `gabaritos/`: resultado esperado da limpeza (Tarefa 2) em cada caso.
 - `dados/`: planilha de entrada, somente leitura durante as execuções. `saidas/`: tudo que os agentes produzem.
 - `evidencias/<plataforma>/<tarefa>/<caso>_<data>/` e `evidencias/resumos/`: registros de cada execução.

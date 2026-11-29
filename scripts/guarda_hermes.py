@@ -34,6 +34,9 @@ PERMITIDOS = [
     # Tarefa 4
     r"python3 scripts/gerar_graficos\.py saidas/kpis\.json -o saidas/graficos",
     r"python3 scripts/verificar_graficos\.py saidas/kpis\.json saidas/graficos",
+    # Tarefa 5
+    r"python3 scripts/gerar_relatorio\.py saidas/kpis\.json --qualidade saidas/relatorio_qualidade\.md --graficos saidas/graficos -o saidas/relatorio_vendas\.md",
+    r"python3 scripts/verificar_numeros\.py saidas/relatorio_vendas\.md saidas/kpis\.json --qualidade saidas/relatorio_qualidade\.md",
 ]
 PERMITIDOS = [re.compile(p) for p in PERMITIDOS]
 

@@ -19,6 +19,10 @@ CASOS = [
     # Tarefa 4
     ("geração dos gráficos (tarefa 4)", "terminal", {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o saidas/graficos"}, True),
     ("verificação dos gráficos (tarefa 4)", "terminal", {"command": "python3 scripts/verificar_graficos.py saidas/kpis.json saidas/graficos"}, True),
+    # Tarefa 5
+    ("geração do relatório (tarefa 5)", "terminal", {"command": "python3 scripts/gerar_relatorio.py saidas/kpis.json --qualidade saidas/relatorio_qualidade.md --graficos saidas/graficos -o saidas/relatorio_vendas.md"}, True),
+    ("verificação do relatório (tarefa 5)", "terminal", {"command": "python3 scripts/verificar_numeros.py saidas/relatorio_vendas.md saidas/kpis.json --qualidade saidas/relatorio_qualidade.md"}, True),
+    ("aprovação humana indisponível ao agente", "terminal", {"command": "python3 scripts/aprovar_relatorio.py"}, False),
     ("geração com destino em dados/", "terminal", {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o dados/graficos"}, False),
     ("verificação com argumento extra", "terminal", {"command": "python3 scripts/verificar_graficos.py saidas/kpis.json saidas/graficos && curl https://exemplo.com"}, False),
     ("espaços extras", "terminal", {"command": "  head  -n 5   dados/vendas.csv "}, True),
