@@ -46,6 +46,8 @@ def ler_linhas() -> list[dict]:
             for r in csv.DictReader(h):
                 if r.get("provedor", "groq") not in ("groq", "") or "qwen" in r.get("modelo", ""):
                     continue
+                if not re.fullmatch(r"caso\d+", r.get("caso", "")):   # execuções da interface web não são casos de teste
+                    continue
                 d = RAIZ / r["evidencias"]
                 if not d.is_dir():
                     continue

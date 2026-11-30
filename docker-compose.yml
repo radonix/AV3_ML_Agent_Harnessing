@@ -54,6 +54,25 @@ services:
       - hermes-home:/home/agente/.hermes-av3
     init: true
 
+  # Interface web (web/servidor.py): envia uma planilha e acompanha os agentes ao vivo.
+  #   docker compose build app && docker compose up web    ->  http://localhost:8000
+  # Usa a imagem do "app". Com PROVEDOR=ollama, suba antes o modelo: docker compose up -d ollama-pull
+  web:
+    image: av3-agente:local
+    pull_policy: never
+    entrypoint: ["python3", "web/servidor.py"]
+    ports:
+      - "127.0.0.1:8000:8000"              # só nesta máquina
+    environment:
+      PROVEDOR: ${PROVEDOR:-ollama}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-65536}
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - .:/app
+      - hermes-home:/home/agente/.hermes-av3
+    init: true
+
 volumes:
   ollama-modelos:
   hermes-home:
