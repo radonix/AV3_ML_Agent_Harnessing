@@ -11,6 +11,8 @@
 #   ./run.sh -s 90                             # pausa entre execuções (padrão: 0 com Ollama, 70 com Groq)
 #   PROVEDOR=groq ./run.sh                     # usa o Groq em vez do Ollama (padrão)
 #   ./run.sh -n                                # só mostra o que faria, sem executar
+#   ./run.sh -e -p hermes                      # encadeado: as tarefas em sequência sobre a planilha que
+#                                              # já está em dados/ (usado pela interface em web/)
 #
 # Para incluir uma tarefa nova, basta criar:
 #   prompts/<tarefa>_plataformas.md        instrução enviada ao OpenCode e ao Hermes
@@ -21,18 +23,19 @@ set -uo pipefail
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$RAIZ"
 
-TAREFAS=""; CASOS=""; PLATAFORMAS="opencode,hermes"; PAUSA=""; SECO=0
+TAREFAS=""; CASOS=""; PLATAFORMAS="opencode,hermes"; PAUSA=""; SECO=0; ENCADEADO=0
 export HERMES_HOME="${HERMES_HOME_AV3:-$HOME/.hermes-av3}"
 export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$HOME/.hermes/bin:$PATH"
 
-while getopts "t:c:p:s:nh" o; do
+while getopts "t:c:p:s:enh" o; do
   case "$o" in
     t) TAREFAS="${OPTARG//,/ }" ;;
     c) CASOS="${OPTARG//,/ }" ;;
     p) PLATAFORMAS="$OPTARG" ;;
     s) PAUSA="$OPTARG" ;;
     n) SECO=1 ;;
-    *) sed -n '2,19p' "$0"; exit 0 ;;
+    e) ENCADEADO=1 ;;
+    *) sed -n '2,21p' "$0"; exit 0 ;;
   esac
 done
 
@@ -97,11 +100,25 @@ if [[ -z "$TAREFAS" ]]; then
   TAREFAS="$(ls casos/tarefa*.txt 2>/dev/null | xargs -n1 basename | sed 's/\.txt$//' | sort | tr '\n' ' ')"
 fi
 
+PRIMEIRA_TAREFA="${TAREFAS%% *}"
+if [[ $ENCADEADO -eq 1 && $SECO -eq 0 && ! -f dados/vendas.csv ]]; then
+  echo "ERRO: modo encadeado sem planilha em dados/vendas.csv." >&2; exit 1
+fi
+
 STAMP="$(date +%Y%m%d_%H%M%S)"
 CSV="evidencias/resumos/run_${STAMP}.csv"
 PRIMEIRA=1
 
 limpar_saidas() { find saidas -mindepth 1 ! -name .gitkeep -exec rm -rf {} + 2>/dev/null; mkdir -p saidas; }
+
+casos_de() {  # arquivo de casos -> linhas "nome | preparo | esperados"
+  if [[ $ENCADEADO -eq 1 ]]; then
+    # sem preparo: a entrada de cada tarefa é o que a anterior gravou; os arquivos esperados são os do caso1
+    printf 'planilha | | %s\n' "$(grep -m1 -E '^caso1[[:space:]]*\|' "$1" | cut -d'|' -f3-)"
+  else
+    cat "$1"
+  fi
+}
 
 hash_dados() { find dados -type f ! -name .gitkeep -print0 | sort -z | xargs -0 -r sha256sum | sha256sum | cut -d' ' -f1; }
 
@@ -157,7 +174,9 @@ for plat in ${PLATAFORMAS//,/ }; do
       PRIMEIRA=0
 
       # prepara um estado limpo: saidas/ vazia, dados/ gerados pelo caso e protegidos
-      chmod -R u+w dados 2>/dev/null; limpar_saidas
+      chmod -R u+w dados 2>/dev/null
+      # no modo encadeado, saidas/ só é esvaziada na primeira tarefa: cada tarefa lê o que a anterior gravou
+      [[ $ENCADEADO -eq 0 || "$tarefa" == "$PRIMEIRA_TAREFA" ]] && limpar_saidas
       if [[ -n "$preparo" ]] && ! bash -c "$preparo" > /dev/null; then
         echo "  ERRO no preparo do caso: $preparo"; continue
       fi
@@ -174,7 +193,14 @@ for plat in ${PLATAFORMAS//,/ }; do
       python3 scripts/coletar_metricas.py --plataforma "$plat" --tarefa "$tarefa" --caso "$caso" \
         --provedor "$PROVEDOR" --modelo "$MODELO" --dir "$dir" --csv "$CSV" --codigo "$codigo" --duracao "$duracao" \
         --dados-intactos "$intactos" --esperados "$esperados"
-    done < "$arq_casos"
+      if [[ $ENCADEADO -eq 1 ]]; then
+        faltando=""; for e in $esperados; do [[ -e "$e" ]] || faltando+=" $e"; done
+        if [[ $codigo -ne 0 || -n "$faltando" ]]; then
+          echo "  INTERROMPIDO: $tarefa não terminou (código $codigo${faltando:+; faltou:$faltando}); as próximas tarefas dependem dela."
+          break 2
+        fi
+      fi
+    done < <(casos_de "$arq_casos")
   done
 done
 

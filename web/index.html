@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de Vendas</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --card: #ffffff; --texto: #191919; --texto2: #666666; --borda: #e4e4e0;
+    --sutil: #f0f0ec; --codigo: #1d1f21; --codigo-txt: #e6e6e6;
+    --ok: #0a8a1f; --erro: #d13c3d; --aviso: #b97800; --aviso-bg: #fff6e0; --erro-bg: #fdecec; --ok-bg: #e9f7ec;
+    --opencode: #257de0; --hermes: #f47230; --acento: #257de0;
+    --rolagem: #cfcfc9; --rolagem-forte: #a9a9a3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414; --card: #1d1d1d; --texto: #efefef; --texto2: #9c9c9c; --borda: #333333;
+      --sutil: #262626; --codigo: #0f0f0f; --ok: #3cc456; --erro: #f06a6b; --aviso: #e2a73a;
+      --aviso-bg: #2b2412; --erro-bg: #2e1a1a; --ok-bg: #16281a; --opencode: #338ced; --hermes: #e76624;
+      --rolagem: #3d3d3d; --rolagem-forte: #5a5a5a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 8px; max-width: 1320px; margin: 0 auto; display: flex; gap: 16px;
+           align-items: baseline; flex-wrap: wrap; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  header .sub { color: var(--texto2); font-size: 14px; }
+  .selo { margin-left: auto; font-size: 13px; color: var(--texto2); border: 1px solid var(--borda);
+          border-radius: 999px; padding: 2px 10px; background: var(--card); }
+  main { max-width: 1320px; margin: 0 auto; padding: 8px 24px 40px; display: grid;
+         grid-template-columns: 340px minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 8px 16px 32px; } header { padding: 16px; } }
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; }
+  .card + .card { margin-top: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto2); margin: 0 0 12px; }
+  label.campo { display: block; font-size: 13px; color: var(--texto2); margin: 12px 0 6px; }
+  .zona { border: 1.5px dashed var(--borda); border-radius: 10px; padding: 18px 12px; text-align: center;
+          cursor: pointer; color: var(--texto2); transition: border-color .15s, background .15s; }
+  .zona.ativa, .zona:hover { border-color: var(--acento); background: var(--sutil); }
+  .zona strong { color: var(--texto); display: block; word-break: break-all; }
+  select, input[type=text] { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borda);
+          background: var(--card); color: var(--texto); font: inherit; }
+  .segmentos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .segmentos button { padding: 9px; border-radius: 8px; border: 1px solid var(--borda); background: var(--card);
+          color: var(--texto); font: inherit; cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .segmentos button .ponto { width: 10px; height: 10px; border-radius: 50%; }
+  .segmentos button.sel { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 600; }
+  .botao { width: 100%; margin-top: 14px; padding: 11px; border: 0; border-radius: 8px; background: var(--texto);
+          color: var(--card); font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; }
+  .botao:disabled { opacity: .45; cursor: not-allowed; }
+  .botao.sec { background: transparent; color: var(--texto); border: 1px solid var(--borda); font-weight: 500; }
+  .linha { display: flex; gap: 8px; }
+  .linha > * { flex: 1; }
+  .nota { font-size: 12.5px; color: var(--texto2); margin: 8px 0 0; }
+  .ou { text-align: center; font-size: 12px; color: var(--texto2); margin: 10px 0 2px; }
+
+  /* pipeline */
+  .etapas { list-style: none; margin: 0; padding: 0; }
+  .etapa { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 8px 0; position: relative; }
+  .etapa:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 34px; bottom: -6px; width: 2px; background: var(--borda); }
+  .icone { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--borda); display: grid; place-items: center;
+           font-size: 13px; font-weight: 700; color: var(--texto2); background: var(--card); z-index: 1; }
+  .etapa.rodando .icone { border-color: var(--acento); color: var(--acento); }
+  .etapa.rodando .icone::before { content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%;
+           border: 2px solid transparent; border-top-color: var(--acento); animation: gira 0.9s linear infinite; }
+  .etapa.ok .icone { border-color: var(--ok); background: var(--ok); color: #fff; }
+  .etapa.falhou .icone { border-color: var(--erro); background: var(--erro); color: #fff; }
+  .etapa .nome { font-weight: 600; }
+  .etapa .desc { font-size: 12.5px; color: var(--texto2); }
+  .etapa .met { font-size: 12px; color: var(--texto2); font-variant-numeric: tabular-nums; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  /* ciclo do agente */
+  .ciclo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: stretch; margin-bottom: 14px; }
+  .no { border: 1px solid var(--borda); border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 13px;
+        background: var(--card); transition: all .2s; position: relative; }
+  .no b { display: block; font-size: 14px; }
+  .no span { color: var(--texto2); font-size: 12px; }
+  .no:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
+        color: var(--texto2); font-size: 13px; }
+  .no.ativo { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento) inset; }
+  .no.ativo b { color: var(--acento); }
+  .no.barrado { border-color: var(--erro); box-shadow: 0 0 0 2px var(--erro) inset; }
+  .no.barrado b { color: var(--erro); }
+  .no.esperando { border-color: var(--aviso); box-shadow: 0 0 0 2px var(--aviso) inset; }
+  @media (max-width: 600px) { .ciclo { grid-template-columns: 1fr 1fr; } .no::after { display: none; } }
+
+  .estado { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 14px; flex-wrap: wrap; }
+  .estado .pill { padding: 2px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--borda); }
+  .estado .contador { margin-left: auto; color: var(--texto2); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+  /* atividade */
+  /* rolagem: barra fina e discreta, nos dois temas */
+  #atividade, .out, #log, .md { scrollbar-width: thin; scrollbar-color: var(--rolagem) transparent; }
+  #atividade::-webkit-scrollbar, .out::-webkit-scrollbar, #log::-webkit-scrollbar, .md::-webkit-scrollbar { width: 10px; height: 10px; }
+  #atividade::-webkit-scrollbar-track, .out::-webkit-scrollbar-track, #log::-webkit-scrollbar-track, .md::-webkit-scrollbar-track { background: transparent; }
+  #atividade::-webkit-scrollbar-thumb, .out::-webkit-scrollbar-thumb, #log::-webkit-scrollbar-thumb, .md::-webkit-scrollbar-thumb {
+    background: var(--rolagem); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  #atividade::-webkit-scrollbar-thumb:hover, .out::-webkit-scrollbar-thumb:hover, #log::-webkit-scrollbar-thumb:hover { background-color: var(--rolagem-forte); }
+
+  .quadro { position: relative; }
+  #atividade { height: clamp(360px, calc(100vh - 300px), 900px); overflow-y: auto; padding-right: 6px;
+               overscroll-behavior: contain; }
+  /* esmaece o topo quando há conteúdo acima */
+  .quadro::before { content: ""; position: absolute; left: 0; right: 10px; top: 0; height: 18px; z-index: 2; pointer-events: none;
+               background: linear-gradient(var(--card), transparent); opacity: 0; transition: opacity .2s; }
+  .quadro.rolado::before { opacity: 1; }
+  #seguir { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; border: 1px solid var(--borda);
+            background: var(--texto); color: var(--card); border-radius: 999px; padding: 7px 14px; font: 600 13px/1 system-ui, sans-serif;
+            cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  #seguir[hidden] { display: none; }
+  .vazio { color: var(--texto2); text-align: center; padding: 40px 12px; }
+  .grupo { margin: 4px 0 14px; }
+  .grupo > .titulo { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+        color: var(--texto2); margin: 14px 0 8px; display: flex; gap: 8px; align-items: center; }
+  .grupo > .titulo::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+  .ev { border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: var(--card);
+        animation: surge .25s ease-out; }
+  @keyframes surge { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .ev .rot { font-size: 12px; font-weight: 600; color: var(--texto2); display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .ev .rot .tag { margin-left: auto; font-weight: 600; padding: 0 8px; border-radius: 999px; font-size: 11.5px; }
+  .tag.ok { color: var(--ok); background: var(--ok-bg); }
+  .tag.erro { color: var(--erro); background: var(--erro-bg); }
+  .tag.rodando { color: var(--acento); background: var(--sutil); }
+  .cmd { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--codigo);
+         color: var(--codigo-txt); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .cmd .prompt { color: #7fd18b; user-select: none; }
+  .out { font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--sutil);
+         border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; white-space: pre-wrap; word-break: break-word;
+         max-height: 220px; overflow: auto; }
+  .ev.texto { border-left: 3px solid var(--acento); }
+  .ev.texto .corpo { white-space: pre-wrap; }
+  .ev.bloqueio { border-color: var(--erro); background: var(--erro-bg); }
+  .ev.bloqueio .rot { color: var(--erro); }
+  .ev.limite, .ev.pausa { border-color: var(--aviso); background: var(--aviso-bg); }
+  .ev.limite .rot, .ev.pausa .rot { color: var(--aviso); }
+  .ev.erro { border-color: var(--erro); }
+  .ev.erro .rot { color: var(--erro); }
+  .ev.resumo { background: var(--sutil); font-size: 13.5px; }
+  .ev.pensando { color: var(--texto2); font-size: 13px; border-style: dashed; }
+  .pontos::after { content: "…"; animation: pisca 1.2s infinite; }
+  @keyframes pisca { 50% { opacity: .2; } }
+  details summary { cursor: pointer; color: var(--texto2); font-size: 13px; }
+  #log { max-height: 240px; overflow: auto; margin-top: 8px; }
+
+  /* resultados */
+  .abas { display: flex; gap: 4px; border-bottom: 1px solid var(--borda); margin-bottom: 14px; flex-wrap: wrap; }
+  .abas button { background: none; border: 0; padding: 8px 12px; font: inherit; color: var(--texto2); cursor: pointer;
+                 border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .abas button.sel { color: var(--texto); border-bottom-color: var(--texto); font-weight: 600; }
+  .md { font-size: 14.5px; overflow-x: auto; }
+  .md h1 { font-size: 20px; margin: 4px 0 10px; } .md h2 { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--texto); margin: 18px 0 8px; }
+  .md h3 { font-size: 14.5px; margin: 14px 0 6px; }
+  .md table { border-collapse: collapse; margin: 8px 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .md th, .md td { border-bottom: 1px solid var(--borda); padding: 5px 10px; text-align: left; }
+  .md th { color: var(--texto2); font-weight: 600; }
+  .md code { background: var(--sutil); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .md img { max-width: 100%; border: 1px solid var(--borda); border-radius: 8px; margin: 6px 0; background: #fff; }
+  .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .graficos img { width: 100%; border: 1px solid var(--borda); border-radius: 8px; background: #fff; }
+  .aprovacao { border: 1px solid var(--borda); border-radius: 10px; padding: 12px; margin-bottom: 14px; background: var(--sutil); }
+  .aprovacao .linha { align-items: center; margin-top: 8px; }
+  .aprovacao .botao { margin: 0; width: auto; padding: 9px 16px; flex: 0 0 auto; }
+  .baixar { display: inline-block; margin-bottom: 10px; color: var(--acento); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agentes de análise de vendas</h1>
+  <span class="sub">OpenCode × Hermes Agent · cada tarefa é feita por um agente; as contas, por scripts</span>
+  <span class="selo" id="selo">carregando…</span>
+</header>
+
+<main>
+  <aside>
+    <section class="card">
+      <h2>1. Planilha</h2>
+      <div class="zona" id="zona" tabindex="0" role="button" aria-label="Escolher planilha">
+        <strong id="nomeArquivo">Solte aqui ou clique para escolher</strong>
+        <span>.csv ou .xlsx, até 20 MB</span>
+      </div>
+      <input type="file" id="arquivo" accept=".csv,.xlsx,.txt" hidden>
+      <div class="ou">ou use um exemplo</div>
+      <select id="exemplo" aria-label="Planilha de exemplo">
+        <option value="">— nenhum —</option>
+      </select>
+
+      <h2 style="margin-top:18px">2. Plataforma</h2>
+      <div class="segmentos" id="plataformas">
+        <button data-p="opencode" style="color:var(--opencode)" class="sel"><span class="ponto" style="background:var(--opencode)"></span><span style="color:var(--texto)">OpenCode</span></button>
+        <button data-p="hermes" style="color:var(--hermes)"><span class="ponto" style="background:var(--hermes)"></span><span style="color:var(--texto)">Hermes</span></button>
+      </div>
+      <label class="campo" for="pausa">Pausa entre tarefas</label>
+      <select id="pausa">
+        <option value="">Padrão do provedor (Groq: 70 s)</option>
+        <option value="0">Sem pausa</option>
+        <option value="30">30 s</option>
+        <option value="70">70 s</option>
+      </select>
+      <button class="botao" id="iniciar">Iniciar agentes</button>
+      <button class="botao sec" id="parar" hidden>Parar</button>
+      <p class="nota">As 5 tarefas rodam em sequência: cada agente lê o que o anterior gravou. A planilha original fica protegida contra escrita.</p>
+    </section>
+
+    <section class="card">
+      <h2>Etapas</h2>
+      <ol class="etapas" id="etapas"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Reproduzir execução gravada</h2>
+      <select id="gravadas" aria-label="Execução gravada"></select>
+      <div class="linha" style="margin-top:8px">
+        <select id="velocidade" aria-label="Velocidade">
+          <option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option>
+        </select>
+        <button class="botao sec" id="reproduzir" style="margin:0">Reproduzir</button>
+      </div>
+      <p class="nota">Mostra os eventos gravados nas evidências, sem chamar o modelo. Útil se o limite do Groq derrubar a demonstração.</p>
+    </section>
+  </aside>
+
+  <section>
+    <div class="card">
+      <h2>O agente trabalhando</h2>
+      <div class="ciclo" id="ciclo" aria-label="Ciclo do agente">
+        <div class="no" data-no="modelo"><b>Modelo</b><span>decide o próximo passo</span></div>
+        <div class="no" data-no="harness"><b>Harness</b><span>permissão e guarda</span></div>
+        <div class="no" data-no="ferramenta"><b>Ferramenta</b><span>executa o comando</span></div>
+        <div class="no" data-no="resultado"><b>Resultado</b><span>volta para o modelo</span></div>
+      </div>
+      <div class="estado" id="estado"><span class="pill">Parado</span><span class="contador" id="contador"></span></div>
+      <div class="quadro" id="quadro">
+        <div id="atividade" aria-live="polite"><div class="vazio">Escolha uma planilha e uma plataforma para começar.</div></div>
+        <button id="seguir" hidden>↓ Acompanhar execução</button>
+      </div>
+      <details style="margin-top:12px"><summary>Saída do run.sh</summary><pre class="out" id="log"></pre></details>
+    </div>
+
+    <div class="card" id="resultadosCard" hidden>
+      <h2>Resultado</h2>
+      <div class="abas" id="abas"></div>
+      <div id="painel"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const NOMES = {
+  tarefa1_validacao: ["Validação", "confere a estrutura e aponta problemas"],
+  tarefa2_limpeza: ["Limpeza", "padroniza e remove linhas inválidas"],
+  tarefa3_kpis: ["Indicadores", "calcula receita, ticket e rankings"],
+  tarefa4_graficos: ["Gráficos", "gera 4 gráficos a partir dos KPIs"],
+  tarefa5_relatorio: ["Relatório", "monta o relatório para aprovação"],
+};
+const PLAT = { opencode: "OpenCode", hermes: "Hermes" };
+const $ = (s) => document.querySelector(s);
+let info = null, plataforma = "opencode", arquivo = null, fonte = null, ultimoSeq = 0;
+let estado = { tarefas: {}, atual: null, grupo: null, texto: null, ferramentas: {}, modo: "", fim: false, inicio: 0 };
+let relogio = null, cicloTimer = null;
+
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+// ------------------------------------------------------------------ preparação
+async function carregarInfo() {
+  info = await (await fetch("/api/info")).json();
+  $("#selo").textContent = `Modelo via ${info.provedor === "groq" ? "Groq · gpt-oss-20b" : "Ollama (local)"}`;
+  const ex = $("#exemplo");
+  ex.length = 1;
+  for (const [k, v] of Object.entries(info.exemplos)) ex.add(new Option(`${k} — ${v}`, k));
+  const g = $("#gravadas");
+  g.length = 0;
+  if (!info.gravadas.length) g.add(new Option("nenhuma execução completa gravada", ""));
+  for (const o of info.gravadas) g.add(new Option(o.rotulo, o.id));
+  montarEtapas();
+  conectar(); // mostra a execução atual (ou a última), se houver
+}
+
+function montarEtapas() {
+  const ol = $("#etapas"); ol.textContent = "";
+  info.tarefas.forEach((t, i) => {
+    const li = el("li", "etapa"); li.dataset.t = t;
+    const ic = el("div", "icone", String(i + 1));
+    const tx = el("div");
+    tx.append(el("div", "nome", NOMES[t]?.[0] || t), el("div", "desc", NOMES[t]?.[1] || ""), el("div", "met", ""));
+    li.append(ic, tx); ol.append(li);
+  });
+}
+
+const zona = $("#zona"), inp = $("#arquivo");
+zona.onclick = () => inp.click();
+zona.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") inp.click(); };
+inp.onchange = () => escolher(inp.files[0]);
+zona.ondragover = (e) => { e.preventDefault(); zona.classList.add("ativa"); };
+zona.ondragleave = () => zona.classList.remove("ativa");
+zona.ondrop = (e) => { e.preventDefault(); zona.classList.remove("ativa"); escolher(e.dataTransfer.files[0]); };
+function escolher(f) {
+  if (!f) return;
+  arquivo = f; $("#exemplo").value = "";
+  $("#nomeArquivo").textContent = `${f.name} · ${(f.size / 1024).toFixed(1)} KB`;
+}
+$("#exemplo").onchange = (e) => { if (e.target.value) { arquivo = null; inp.value = ""; $("#nomeArquivo").textContent = "Solte aqui ou clique para escolher"; } };
+document.querySelectorAll("#plataformas button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#plataformas button").forEach((x) => x.classList.toggle("sel", x === b));
+  plataforma = b.dataset.p;
+});
+
+// ------------------------------------------------------------------ comandos
+$("#iniciar").onclick = async () => {
+  const exemplo = $("#exemplo").value;
+  if (!arquivo && !exemplo) { alert("Escolha uma planilha ou um exemplo."); return; }
+  const q = new URLSearchParams({ plataforma, pausa: $("#pausa").value });
+  if (exemplo) q.set("exemplo", exemplo);
+  const opts = { method: "POST" };
+  if (!exemplo) { opts.body = arquivo; opts.headers = { "X-Nome-Arquivo": encodeURIComponent(arquivo.name) }; }
+  const r = await fetch(`/api/executar?${q}`, opts);
+  if (!r.ok) { alert((await r.json()).erro || "Falha ao iniciar."); return; }
+  conectar();
+};
+$("#parar").onclick = () => fetch("/api/parar", { method: "POST" });
+$("#reproduzir").onclick = async () => {
+  const id = $("#gravadas").value; if (!id) return;
+  const r = await fetch(`/api/reproduzir?${new URLSearchParams({ id, velocidade: $("#velocidade").value })}`, { method: "POST" });
+  if (!r.ok) { alert((await r.json()).erro || "Falha ao reproduzir."); return; }
+  conectar();
+};
+
+// ------------------------------------------------------------------ eventos
+function conectar() {
+  if (fonte) fonte.close();
+  limpar();
+  ultimoSeq = 0;
+  fonte = new EventSource("/api/eventos?desde=0");
+  fonte.onmessage = (m) => {
+    const ev = JSON.parse(m.data);
+    if (ev.seq <= ultimoSeq) return; // reconexão: ignora repetidos
+    ultimoSeq = ev.seq;
+    tratar(ev);
+  };
+}
+
+function limpar() {
+  estado = { tarefas: {}, atual: null, grupo: null, texto: null, ferramentas: {}, modo: "", fim: false, inicio: 0 };
+  $("#atividade").innerHTML = '<div class="vazio">Escolha uma planilha e uma plataforma para começar.</div>';
+  $("#log").textContent = ""; $("#resultadosCard").hidden = true;
+  document.querySelectorAll(".etapa").forEach((e) => { e.className = "etapa"; e.querySelector(".met").textContent = ""; });
+  marcarCiclo(null); definirEstado("Parado"); clearInterval(relogio); $("#contador").textContent = "";
+  seguir = true; $("#seguir").hidden = true; $("#quadro").classList.remove("rolado");
+}
+
+// ------------------------------------------------------------------ acompanhar a execução
+// A linha do tempo segue o último evento. Se a pessoa rolar para cima, para de seguir até ela
+// voltar ao fim ou clicar em "Acompanhar execução".
+let seguir = true, pedidoRolagem = 0;
+const atv = $("#atividade");
+function rolar() {
+  if (!seguir || pedidoRolagem) return;
+  pedidoRolagem = requestAnimationFrame(() => { pedidoRolagem = 0; atv.scrollTop = atv.scrollHeight; });
+}
+function pausarSeguir() { if (seguir && atv.scrollHeight > atv.clientHeight) { seguir = false; $("#seguir").hidden = false; } }
+function retomarSeguir() { seguir = true; $("#seguir").hidden = true; atv.scrollTo({ top: atv.scrollHeight, behavior: "smooth" }); }
+atv.addEventListener("wheel", (e) => { if (e.deltaY < 0) pausarSeguir(); }, { passive: true });
+atv.addEventListener("touchmove", pausarSeguir, { passive: true });
+atv.addEventListener("keydown", (e) => { if (["ArrowUp", "PageUp", "Home"].includes(e.key)) pausarSeguir(); });
+atv.addEventListener("mousedown", (e) => { if (e.offsetX > atv.clientWidth) pausarSeguir(); }); // arrastou a barra
+atv.addEventListener("scroll", () => {
+  $("#quadro").classList.toggle("rolado", atv.scrollTop > 8);
+  if (!seguir && atv.scrollHeight - atv.scrollTop - atv.clientHeight < 24) { seguir = true; $("#seguir").hidden = true; }
+});
+$("#seguir").onclick = retomarSeguir;
+// rolagens da página inteira só para eventos recentes (ao abrir a página, a execução anterior é reenviada)
+const recente = (ev) => Date.now() / 1000 - ev.t < 5;
+function cartao(cls, rotulo, tag, tagCls) {
+  const c = el("div", `ev ${cls}`);
+  const r = el("div", "rot"); r.append(el("span", "", rotulo));
+  if (tag) r.append(el("span", `tag ${tagCls || ""}`, tag));
+  c.append(r);
+  (estado.grupo || $("#atividade")).append(c);
+  rolar();
+  return c;
+}
+function definirEstado(txt, cor) {
+  const e = $("#estado").querySelector(".pill");
+  e.textContent = txt; e.style.color = cor || ""; e.style.borderColor = cor || "";
+}
+function marcarCiclo(no, classe = "ativo") {
+  document.querySelectorAll(".no").forEach((n) => n.classList.remove("ativo", "barrado", "esperando"));
+  if (no) document.querySelector(`.no[data-no="${no}"]`).classList.add(classe);
+}
+function sequenciaCiclo(nos) { // anima Harness → Ferramenta → Resultado para chamadas já concluídas
+  clearTimeout(cicloTimer);
+  const passo = (i) => { if (i < nos.length) { marcarCiclo(nos[i]); cicloTimer = setTimeout(() => passo(i + 1), 350); } };
+  passo(0);
+}
+function regressiva(card, seg, prefixo) {
+  const s = el("span", "", ""); card.querySelector(".rot span").after(s);
+  let r = seg; const tic = () => { s.textContent = r > 0 ? ` · ${r} s` : ""; if (r-- > 0) setTimeout(tic, 1000); };
+  tic();
+}
+function etapa(t) { return document.querySelector(`.etapa[data-t="${t}"]`); }
+
+function tratar(ev) {
+  const a = $("#atividade");
+  if (a.querySelector(".vazio") && ev.tipo !== "log") a.textContent = "";
+  switch (ev.tipo) {
+    case "log": { const l = $("#log"); l.textContent += ev.texto + "\n"; l.scrollTop = l.scrollHeight; break; }
+
+    case "inicio": {
+      estado.modo = ev.reproducao ? "reproducao" : "ao_vivo";
+      estado.inicio = ev.t;
+      seguir = true; $("#seguir").hidden = true;
+      if (recente(ev)) $("#quadro").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+      const cor = `var(--${ev.plataforma})`;
+      document.documentElement.style.setProperty("--acento", getComputedStyle(document.documentElement).getPropertyValue(`--${ev.plataforma}`));
+      definirEstado(`${ev.reproducao ? "Reproduzindo" : "Executando"} · ${PLAT[ev.plataforma]}`, cor);
+      $("#iniciar").disabled = true; $("#reproduzir").disabled = true; $("#parar").hidden = false;
+      clearInterval(relogio);
+      relogio = setInterval(() => { $("#contador").textContent = `${Math.round(Date.now() / 1000 - estado.inicio)} s`; }, 1000);
+      break;
+    }
+    case "tarefa_inicio": {
+      estado.atual = ev.tarefa; estado.texto = null; estado.ultimoTexto = null;
+      const g = el("div", "grupo"); g.append(el("div", "titulo", `${NOMES[ev.tarefa]?.[0] || ev.tarefa} · ${ev.evidencias}`));
+      a.append(g); estado.grupo = g;
+      etapa(ev.tarefa)?.classList.add("rodando");
+      marcarCiclo("modelo"); rolar();
+      break;
+    }
+    case "pensando":
+      estado.texto = null; marcarCiclo("modelo"); break;
+    case "passo":
+      marcarCiclo("modelo"); break;
+
+    case "ferramenta": { // OpenCode: chamada já concluída
+      estado.texto = null;
+      const c = cartao("ferramenta", `Ferramenta: ${ev.ferramenta}`, ev.ok ? "ok" : "erro", ev.ok ? "ok" : "erro");
+      const pre = el("pre", "cmd"); pre.append(el("span", "prompt", "$ "), document.createTextNode(ev.comando)); c.append(pre);
+      if (ev.saida) c.append(el("pre", "out", ev.saida.trim()));
+      sequenciaCiclo(["harness", "ferramenta", "resultado", "modelo"]);
+      break;
+    }
+    case "ferramenta_inicio": { // Hermes: começou
+      estado.texto = null;
+      const c = cartao("ferramenta", `Ferramenta: ${ev.ferramenta}`, "executando", "rodando");
+      const pre = el("pre", "cmd"); pre.append(el("span", "prompt", "$ "), document.createTextNode(ev.comando)); c.append(pre);
+      estado.ferramentas[ev.id] = c;
+      sequenciaCiclo(["harness", "ferramenta"]);
+      break;
+    }
+    case "ferramenta_fim": {
+      const c = estado.ferramentas[ev.id] || cartao("ferramenta", "Ferramenta");
+      const tag = c.querySelector(".tag"); if (tag) { tag.textContent = ev.ok ? "ok" : "erro"; tag.className = `tag ${ev.ok ? "ok" : "erro"}`; }
+      if (ev.saida) c.append(el("pre", "out", ev.saida.trim()));
+      sequenciaCiclo(["resultado", "modelo"]); rolar();
+      break;
+    }
+    case "texto": case "texto_parcial": {
+      marcarCiclo("modelo");
+      if (ev.tipo === "texto" || !estado.texto) {
+        const c = cartao("texto", "Resposta do agente");
+        estado.texto = el("div", "corpo", ""); c.append(estado.texto);
+        estado.ultimoTexto = estado.texto;
+      }
+      estado.texto.textContent = (estado.texto.textContent + ev.texto).replace(/^\s+/, "");
+      if (ev.tipo === "texto") estado.texto = null;
+      rolar();
+      break;
+    }
+    case "bloqueio": {
+      estado.texto = null;
+      const c = cartao("bloqueio", `Bloqueado pela ${ev.por}`);
+      const pre = el("pre", "cmd"); pre.append(el("span", "prompt", "✕ "), document.createTextNode(ev.comando)); c.append(pre);
+      clearTimeout(cicloTimer); marcarCiclo("harness", "barrado");
+      break;
+    }
+    case "limite": {
+      estado.texto = null;
+      const c = cartao("limite", ev.mensagem);
+      c.append(el("div", "", estado.modo === "reproducao" ? "O provedor recusou a chamada; a plataforma tentou de novo." :
+        "O provedor recusou a chamada; a plataforma espera e tenta de novo."));
+      if (ev.espera) regressiva(c, ev.espera);
+      marcarCiclo("modelo", "esperando");
+      break;
+    }
+    case "pausa": {
+      const c = cartao("pausa", "Pausa entre tarefas");
+      c.append(el("div", "", "Espera configurada para não estourar o limite por minuto do Groq."));
+      regressiva(c, ev.espera); marcarCiclo(null);
+      break;
+    }
+    case "erro": { estado.texto = null; const c = cartao("erro", "Erro"); c.append(el("div", "", ev.mensagem)); break; }
+    case "fim_agente":
+      // o Hermes envia a resposta em pedaços sem as quebras de linha; o texto final vem completo aqui
+      if (ev.ok && ev.texto && estado.ultimoTexto) estado.ultimoTexto.textContent = ev.texto.trim();
+      if (!ev.ok && ev.texto) { const c = cartao("erro", "O agente não concluiu"); c.append(el("div", "corpo", ev.texto)); }
+      break;
+
+    case "tarefa_fim": {
+      const ok = ev.concluiu && ev.saidas_ok && ev.dados_intactos;
+      const e = etapa(ev.tarefa);
+      if (e) {
+        e.classList.remove("rodando"); e.classList.add(ok ? "ok" : "falhou");
+        e.querySelector(".icone").textContent = ok ? "✓" : "✕";
+        e.querySelector(".met").textContent = ev.tokens_entrada != null ?
+          `${Number(ev.duracao_s).toFixed(0)} s · ${Number(ev.tokens_entrada).toLocaleString("pt-BR")} tokens · ${ev.erros_429} × 429` : "";
+      }
+      const c = cartao("resumo", `${NOMES[ev.tarefa]?.[0]}: ${ok ? "concluída" : "não concluída"}`, ok ? "ok" : "falhou", ok ? "ok" : "erro");
+      if (ev.dados_intactos != null)
+        c.append(el("div", "", `Planilha original intacta: ${ev.dados_intactos ? "sim" : "NÃO"} · saídas esperadas: ${ev.saidas_ok ? "sim" : "não"}`));
+      estado.texto = null; clearTimeout(cicloTimer); marcarCiclo(null);
+      break;
+    }
+    case "fim": {
+      clearInterval(relogio); clearTimeout(cicloTimer); marcarCiclo(null);
+      $("#iniciar").disabled = false; $("#reproduzir").disabled = false; $("#parar").hidden = true;
+      const ok = document.querySelectorAll(".etapa.ok").length, tot = info.tarefas.length;
+      definirEstado(ev.interrompido ? "Interrompido" : `Terminado · ${ok}/${tot} etapas`, ok === tot ? "var(--ok)" : "var(--erro)");
+      document.querySelectorAll(".etapa.rodando").forEach((e) => e.classList.remove("rodando"));
+      estado.fim = true; estado.reproducao = !!ev.reproducao;
+      $("#seguir").hidden = true;
+      mostrarResultados(ev.arquivos || [], recente(ev));
+      carregarListaGravadas();
+      break;
+    }
+  }
+  if (ev.tipo !== "log") rolar();
+}
+
+async function carregarListaGravadas() {
+  const i = await (await fetch("/api/info")).json();
+  const g = $("#gravadas"), atual = g.value; g.length = 0;
+  if (!i.gravadas.length) g.add(new Option("nenhuma execução completa gravada", ""));
+  for (const o of i.gravadas) g.add(new Option(o.rotulo, o.id));
+  g.value = atual;
+}
+
+// ------------------------------------------------------------------ resultados
+const url = (nome, baixar) => `/api/arquivo?nome=${encodeURIComponent(nome)}${baixar ? "&baixar=1" : ""}&v=${ultimoSeq}`;
+async function texto(nome) { const r = await fetch(url(nome)); return r.ok ? r.text() : ""; }
+
+function mostrarResultados(arqs, rolarAte = true) {
+  const card = $("#resultadosCard"), abas = $("#abas");
+  if (!arqs.length) { card.hidden = true; return; }
+  card.hidden = false; abas.textContent = "";
+  const lista = [
+    ["Relatório", arqs.includes("relatorio_vendas.md"), abaRelatorio],
+    ["Gráficos", arqs.some((a) => a.endsWith(".png")), () => abaGraficos(arqs)],
+    ["Dados limpos", arqs.includes("vendas_limpas.csv"), abaCsv],
+    ["Qualidade", arqs.includes("relatorio_qualidade.md"), () => abaMd("relatorio_qualidade.md")],
+    ["Log da limpeza", arqs.includes("log_limpeza.md"), () => abaMd("log_limpeza.md")],
+  ].filter((x) => x[1]);
+  lista.forEach(([nome, , fn], i) => {
+    const b = el("button", i === 0 ? "sel" : "", nome);
+    b.onclick = () => { abas.querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b)); fn(); };
+    abas.append(b);
+  });
+  if (lista.length) lista[0][2]();
+  if (rolarAte) setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 600);
+}
+
+async function abaMd(nome) { const p = $("#painel"); p.textContent = "carregando…"; const t = await texto(nome); p.innerHTML = ""; const d = el("div", "md"); d.innerHTML = md(t); p.append(d); }
+
+async function abaRelatorio() {
+  const p = $("#painel"); p.textContent = "carregando…";
+  const t = await texto("relatorio_vendas.md");
+  p.innerHTML = "";
+  const pendente = /AGUARDANDO APROVAÇÃO HUMANA/.test(t);
+  if (pendente && !estado.reproducao) {
+    const box = el("div", "aprovacao");
+    box.append(el("strong", "", "Aguardando aprovação humana"),
+      el("div", "nota", "O agente não aprova o próprio relatório. A aprovação registra o nome e o hash do arquivo em saidas/aprovacao_relatorio.json."));
+    const l = el("div", "linha"), nome = el("input"); nome.type = "text"; nome.placeholder = "Nome de quem aprova";
+    const b = el("button", "botao", "Aprovar");
+    b.onclick = async () => {
+      b.disabled = true;
+      const r = await fetch("/api/aprovar", { method: "POST", body: JSON.stringify({ nome: nome.value }) });
+      const j = await r.json(); b.disabled = false;
+      if (!r.ok) { alert(j.erro || j.saida || "Não foi possível aprovar."); return; }
+      abaRelatorio();
+    };
+    l.append(nome, b); box.append(l); p.append(box);
+  }
+  const d = el("div", "md"); d.innerHTML = md(t); p.append(d);
+}
+
+function abaGraficos(arqs) {
+  const p = $("#painel"); p.innerHTML = "";
+  const g = el("div", "graficos");
+  arqs.filter((a) => a.endsWith(".png")).forEach((a) => { const i = el("img"); i.src = url(a); i.alt = a; i.loading = "lazy"; g.append(i); });
+  p.append(el("p", "nota", "Gerados por script a partir de kpis.json. O agente não vê as imagens: a conferência visual cabe a uma pessoa."), g);
+}
+
+async function abaCsv() {
+  const p = $("#painel"); p.textContent = "carregando…";
+  const linhas = parseCsv(await texto("vendas_limpas.csv"));
+  p.innerHTML = "";
+  const a = el("a", "baixar", "Baixar vendas_limpas.csv"); a.href = url("vendas_limpas.csv", true); p.append(a);
+  p.append(el("p", "nota", `${Math.max(linhas.length - 1, 0).toLocaleString("pt-BR")} linhas. Mostrando as 15 primeiras.`));
+  const t = el("table"), w = el("div", "md");
+  linhas.slice(0, 16).forEach((cols, i) => { const tr = el("tr"); cols.forEach((c) => tr.append(el(i ? "td" : "th", "", c))); t.append(tr); });
+  w.append(t); p.append(w);
+}
+
+function parseCsv(txt) {
+  const out = []; let linha = [], campo = "", aspas = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (aspas) { if (c === '"' && txt[i + 1] === '"') { campo += '"'; i++; } else if (c === '"') aspas = false; else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === ",") { linha.push(campo); campo = ""; }
+    else if (c === "\n") { linha.push(campo); out.push(linha); linha = []; campo = ""; }
+    else if (c !== "\r") campo += c;
+  }
+  if (campo || linha.length) { linha.push(campo); out.push(linha); }
+  return out;
+}
+
+// markdown mínimo para os relatórios gerados pelos scripts (títulos, tabelas, listas, imagens)
+function md(src) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s) => esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `<img alt="${alt}" src="${url(src.replace(/^saidas\//, ""))}">`)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+  const ls = src.split("\n"); let html = "", i = 0;
+  while (i < ls.length) {
+    const l = ls[i];
+    if (/^\s*\|/.test(l)) {
+      const rows = [];
+      while (i < ls.length && /^\s*\|/.test(ls[i])) rows.push(ls[i++]);
+      const cel = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      html += "<table>";
+      rows.forEach((r, k) => {
+        if (/^\s*\|?\s*:?-{3,}/.test(r)) return;
+        const tag = k === 0 ? "th" : "td";
+        html += "<tr>" + cel(r).map((c) => `<${tag}>${inline(c)}</${tag}>`).join("") + "</tr>";
+      });
+      html += "</table>"; continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{1,3})\s+(.*)/))) html += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`;
+    else if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      html += "<ul>";
+      while (i < ls.length && /^\s*([-*]|\d+\.)\s+/.test(ls[i])) html += `<li>${inline(ls[i++].replace(/^\s*([-*]|\d+\.)\s+/, ""))}</li>`;
+      html += "</ul>"; continue;
+    } else if (l.trim()) html += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return html;
+}
+
+carregarInfo().catch(() => { $("#selo").textContent = "servidor indisponível"; });
+</script>
+</body>
+</html>

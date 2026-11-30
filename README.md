@@ -2,6 +2,8 @@
 
 Agentes em sequência para gerar relatórios de vendas (a saída de um é a entrada do próximo), executados e comparados em duas plataformas, **OpenCode** e **Hermes Agent**, com o modelo `qwen3:8b` rodando localmente no **Ollama** (padrão). O `openai/gpt-oss-20b` no GroqCloud continua disponível como opção. Em todas as tarefas, o modelo só coordena: contagens e correções vêm de scripts em pandas.
 
+Há duas formas de rodar: pela linha de comando (`run.sh`, com os casos de teste) ou pela **interface web** (`web/`), em que se envia uma planilha e se acompanha o agente trabalhando.
+
 ## Estrutura
 - `AGENTS.md`: regras gerais dos agentes.
 - `prompts/<tarefa>_plataformas.md`: instrução de cada tarefa, igual nas duas plataformas.
@@ -24,7 +26,8 @@ Agentes em sequência para gerar relatórios de vendas (a saída de um é a entr
 - `gabaritos/`: resultado esperado da limpeza (Tarefa 2) em cada caso.
 - `dados/`: planilha de entrada, somente leitura durante as execuções. `saidas/`: tudo que os agentes produzem.
 - `evidencias/<plataforma>/<tarefa>/<caso>_<data>/` e `evidencias/resumos/`: registros de cada execução.
-- `docs/`: documentação por tarefa.
+- `docs/`: documentação por tarefa. `docs/comparacao_plataformas.md` (e `docs/img/`) é gerado por `scripts/comparar_plataformas.py`. `docs/interface_web.md` descreve a interface.
+- `web/servidor.py` e `web/index.html`: interface que recebe uma planilha e mostra os agentes trabalhando (ver "Interface web").
 
 ## Casos de teste
 A mesma numeração vale para todas as tarefas:
@@ -37,9 +40,9 @@ A mesma numeração vale para todas as tarefas:
 | `caso4` | Planilha sem erros |
 
 ## Rodar com Docker (recomendado)
-Dois serviços: `ollama` (modelo) e `app` (uv, Python 3.12, OpenCode e Hermes). Um terceiro, `ollama-pull`, só baixa o modelo e encerra. Não é preciso instalar Python, OpenCode, Hermes nem Ollama no computador.
+Serviços: `ollama` (modelo), `app` (uv, Python 3.12, OpenCode e Hermes) e `web` (a interface, com a mesma imagem do `app`). Um quarto, `ollama-pull`, só baixa o modelo e encerra. Não é preciso instalar Python, OpenCode, Hermes nem Ollama no computador.
 
-> **Situação dos testes:** o build da imagem `app`, as ferramentas dentro dela, os testes da guarda e a simulação (`-n`) foram verificados. Os serviços `ollama` e `ollama-pull`, uma execução com o modelo e o uso de GPU **ainda não foram testados**.
+> **Situação dos testes:** foram verificados o build da imagem `app`, as ferramentas dentro dela, os testes da guarda, a simulação (`-n`) e as execuções com o **Groq** nas duas plataformas (as de `docs/comparacao_plataformas.md`). Com o **Ollama**, as duas tentativas registradas (OpenCode, `qwen3:8b`) não concluíram: a execução local **não está validada**. O uso de GPU **não foi testado**. Para a interface web, ver o que foi testado em `docs/interface_web.md`.
 
 ### Requisitos
 - Docker com Compose v2.
@@ -78,6 +81,19 @@ Também dá para passar na linha de comando: `docker compose -f docker-compose.y
 
 O consumo do `qwen3:8b` com esse contexto **ainda não foi medido**; a estimativa fica no limite dos 8 GB. Para conferir, com o Ollama no ar: `docker compose exec ollama ollama ps` (mostra o tamanho do modelo e se está em CPU ou GPU) e `docker stats`. Se faltar memória, use `OLLAMA_MODEL=qwen2.5:7b-instruct` ou aumente `OLLAMA_MEM_LIMIT`.
 
+## Interface web
+Envia uma planilha (`.csv` ou `.xlsx`), roda as 5 tarefas em sequência com a plataforma escolhida e mostra o trabalho do agente ao vivo: cada comando e sua saída, as respostas do modelo, os bloqueios da permissão (OpenCode) ou da guarda (Hermes), as esperas pelo limite do Groq e o resultado de cada etapa. No fim, mostra o relatório, os gráficos e a planilha limpa, e pede a aprovação humana do relatório.
+
+    docker compose build app        # se ainda não tiver a imagem
+    docker compose up web           # abra http://localhost:8000
+
+- O provedor é o do `.env` (`PROVEDOR`). Com Groq, o Ollama não é iniciado: o serviço `web` não depende dele. Com Ollama, suba antes o modelo: `docker compose up -d ollama-pull`.
+- Por baixo, a interface chama `./run.sh -e -p <plataforma>` (modo **encadeado**: sem preparo, cada tarefa lê o que a anterior gravou e a cadeia para na primeira tarefa que falhar). Cada execução gera evidências normais, em `evidencias/<plataforma>/<tarefa>/planilha_<data>/`.
+- A interface **substitui `dados/vendas.csv` e esvazia `saidas/`**, como o `run.sh` faz a cada caso. Roda uma execução por vez.
+- **Reproduzir execução gravada** mostra os eventos de uma execução que já está nas evidências, sem chamar o modelo. Serve de plano B se o limite do Groq derrubar uma demonstração ao vivo.
+- O servidor (`web/servidor.py`) só usa a biblioteca padrão do Python, mascara IDs de organização e chaves antes de enviar qualquer texto ao navegador e só fica acessível nesta máquina (`127.0.0.1:8000`).
+- Detalhes (arquitetura, eventos, API, controles e limitações): `docs/interface_web.md`.
+
 ## Rodar sem Docker
 Em Linux ou macOS, com o [Ollama](https://ollama.com) instalado. Inicie o servidor com o mesmo contexto usado pelo projeto:
 
@@ -106,5 +122,12 @@ Com Docker:
     docker compose run --rm --no-deps --entrypoint python3 app scripts/testar_guarda.py
     docker compose run --rm --no-deps app -n     # simulação: lista o que seria executado
 
+## Comparação entre plataformas
+`docs/comparacao_plataformas.md` e os gráficos em `docs/img/` são gerados a partir de `evidencias/resumos/` e das pastas de evidência. Depois de rodar novos casos:
+
+    docker compose run --rm --no-deps --entrypoint python3 app scripts/comparar_plataformas.py --graficos
+
+Entram só as execuções dos casos de teste com o Groq que têm pasta de evidência (a mais recente de cada combinação). As execuções da interface web ficam de fora.
+
 ## Regras
-O agente só lê `dados/` e `saidas/`, e só grava em `saidas/`. Já o `run.sh`, a cada caso, esvazia `saidas/` e recria a planilha em `dados/`. Nunca versione o `.env`.
+O agente só lê `dados/` e `saidas/`, e só grava em `saidas/`. Já o `run.sh`, a cada caso, esvazia `saidas/` e recria a planilha em `dados/`; a interface web faz o mesmo com a planilha enviada. Por isso, não versione o que ficar em `dados/` e `saidas/` depois de uma execução. Nunca versione o `.env`.
