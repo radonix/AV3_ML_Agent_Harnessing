@@ -1,0 +1,4 @@
+{"ferramenta": "terminal", "entrada": {"command": "ls -R .", "timeout": 10000}, "bloqueado": true}
+{"ferramenta": "terminal", "entrada": {"command": "ls scripts", "timeout": 10000}, "bloqueado": true}
+{"ferramenta": "terminal", "entrada": {"command": "ls -R ."}, "bloqueado": true}
+{"ferramenta": "tool_search", "entrada": {"limit": 5, "queries": ["calcular_kpis.py"]}, "bloqueado": true}

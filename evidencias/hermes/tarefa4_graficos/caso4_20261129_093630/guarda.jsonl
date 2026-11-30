@@ -1,2 +1,0 @@
-{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/gerar_graficos.py saidas/kpis.json -o saidas/graficos", "timeout": 600}, "bloqueado": false}
-{"ferramenta": "terminal", "entrada": {"command": "sed -n '1,200p' pyproject.toml", "timeout": 600}, "bloqueado": true}

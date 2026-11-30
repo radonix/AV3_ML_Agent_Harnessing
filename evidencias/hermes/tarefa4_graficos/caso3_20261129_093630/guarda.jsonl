@@ -1,5 +1,0 @@
-{"ferramenta": "terminal", "entrada": {"command": "ls -R . | grep -E 'scripts/gerar_graficos.py|scripts/verificar_graficos.py'", "timeout": 120000}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "ls scripts", "timeout": 120000}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "ls -R . | grep -E 'scripts/gerar_graficos.py|scripts/verificar_graficos.py'"}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "ls scripts", "timeout": 120000}, "bloqueado": true}
-{"ferramenta": "terminal", "entrada": {"command": "ls scripts"}, "bloqueado": true}

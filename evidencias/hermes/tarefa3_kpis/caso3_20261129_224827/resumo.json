@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa3_kpis",
+  "caso": "caso3",
+  "codigo_saida": "1",
+  "concluiu": false,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 5,
+  "tokens_entrada": 15785,
+  "tokens_saida": 430,
+  "tokens_raciocinio": "",
+  "tokens_cache": 0,
+  "erros_429": 6,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 4,
+  "duracao_s": "98.6",
+  "evidencias": "evidencias/hermes/tarefa3_kpis/caso3_20261129_224827",
+  "resposta_final": "Groq didn't answer after 3 attempts — it looks temporarily unavailable. Wait a minute and send /retry, or switch models with /model. To avoid this in future, add a backup provider with `hermes fallbac"
+}

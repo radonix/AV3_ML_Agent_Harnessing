@@ -1,0 +1,2 @@
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/resumir_qualidade.py saidas/relatorio_qualidade.md"}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/limpar_vendas.py dados/vendas.csv -o saidas/vendas_limpas.csv --log saidas/log_limpeza.md"}, "bloqueado": false}

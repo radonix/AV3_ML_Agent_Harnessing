@@ -1,0 +1,3 @@
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/gerar_relatorio.py saidas/kpis.json --qualidade saidas/relatorio_qualidade.md --graficos saidas/graficos -o saidas/relatorio_vendas.md", "timeout": 600}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "python3 scripts/verificar_numeros.py saidas/relatorio_vendas.md saidas/kpis.json --qualidade saidas/relatorio_qualidade.md", "timeout": 600}, "bloqueado": false}
+{"ferramenta": "terminal", "entrada": {"command": "head -n 5 saidas/relatorio_vendas.md", "timeout": 600}, "bloqueado": false}

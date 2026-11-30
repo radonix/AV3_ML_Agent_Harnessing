@@ -1,0 +1,412 @@
+2026-11-29 22:52:03,563 WARNING gateway.run: No messaging platforms enabled.
+2026-11-29 22:52:03,777 WARNING agent.auxiliary_unavailable: Auxiliary Nous client unavailable: Nous Portal runtime credentials unavailable: Hermes is not logged into Nous Portal. Run `hermes model` to re-authenticate. (code: nous_auth_missing)
+2026-11-29 22:52:03,777 WARNING agent.auxiliary_client: Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-11-29 22:52:03,777 WARNING agent.auxiliary_client: resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-11-29 22:52:03,780 WARNING agent.auxiliary_client: Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-11-29 22:52:03,780 WARNING agent.auxiliary_client: resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-11-29 22:52:03,906 WARNING agent.auxiliary_client: Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-11-29 22:52:03,906 WARNING agent.auxiliary_client: resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-11-29 22:52:03,908 WARNING agent.auxiliary_client: Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-11-29 22:52:03,908 WARNING agent.auxiliary_client: resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-11-29 22:52:05,621 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3026, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 288, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 489, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_streaming.py", line 49, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_streaming.py", line 95, in __stream__
+    raise APIError(
+    ...<3 lines>...
+    )
+openai.APIError: Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+2026-11-29 22:52:05,630 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 1/3) error_type=APIError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+2026-11-29 22:52:05,631 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 2.0292377135662845s (attempt 1/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+2026-11-29 22:52:07,982 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3880, Requested 4172. Please try again in 389.999999ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3880, Requested 4172. Please try again in 389.999999ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:07,985 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 2/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3880, Requested 4172. Please try again in 389.999999ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/set
+2026-11-29 22:52:07,985 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 1.0s (attempt 2/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3880, Requested 4172. Please try again in 389.999999ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:09,669 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5242, Requested 4240. Please try again in 11.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5242, Requested 4240. Please try again in 11.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:09,677 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 1/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5242, Requested 4240. Please try again in 11.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings
+2026-11-29 22:52:09,677 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 12.0s (attempt 1/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5242, Requested 4240. Please try again in 11.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:22,501 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7509, Requested 4306. Please try again in 28.6125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7509, Requested 4306. Please try again in 28.6125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:22,510 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 1/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7509, Requested 4306. Please try again in 28.6125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setting
+2026-11-29 22:52:22,514 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 29.0s (attempt 1/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7509, Requested 4306. Please try again in 28.6125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:52,640 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5256, Requested 4367. Please try again in 12.1725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5256, Requested 4367. Please try again in 12.1725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:52:52,646 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 1/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5256, Requested 4367. Please try again in 12.1725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setting
+2026-11-29 22:52:52,646 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 13.0s (attempt 1/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5256, Requested 4367. Please try again in 12.1725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:53:06,557 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.tool_executor: Tool tool_search returned error (0.01s): {"error": "[guarda] Bloqueado: ferramenta 'tool_search' não é permitida neste projeto; use só o terminal."}
+2026-11-29 22:53:06,709 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7659, Requested 4193. Please try again in 28.89s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7659, Requested 4193. Please try again in 28.89s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:53:06,714 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 1/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7659, Requested 4193. Please try again in 28.89s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/
+2026-11-29 22:53:06,715 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 29.0s (attempt 1/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7659, Requested 4193. Please try again in 28.89s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:53:35,914 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3765, Requested 4514. Please try again in 2.0925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3006, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_relay_stream_identity(self.agent, "provider"), finalizer=relay_response.finalize,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        completed_response_predicate=lambda value: hasattr(value, "choices"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        metadata=_relay_stream_metadata(self.agent, "chat_completions"), defer_logical_completion=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 331, in __init__
+    self._start_unmanaged(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 337, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2997, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2890, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3765, Requested 4514. Please try again in 2.0925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:53:35,952 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 2/3) error_type=RateLimitError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=HTTP 429: Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3765, Requested 4514. Please try again in 2.0925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings
+2026-11-29 22:53:35,954 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: Retrying API call in 3.0s (attempt 2/3) thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b policy=default error=Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_***` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3765, Requested 4514. Please try again in 2.0925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-11-29 22:53:39,819 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+Traceback (most recent call last):
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3671, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2432, in _with_stream_emitters
+    response = run()
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3672, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3649, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3026, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agente/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 288, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/agente/.hermes/hermes-agent/agent/relay_llm.py", line 489, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_streaming.py", line 49, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/home/agente/.hermes-av3/installs/397d778919b365b3/environments/ce204ae3f3d04df9a90051b7c46a7cf4/venv/lib/python3.14/site-packages/openai/_streaming.py", line 95, in __stream__
+    raise APIError(
+    ...<3 lines>...
+    )
+openai.APIError: Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+2026-11-29 22:53:39,820 WARNING [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed (attempt 3/3) error_type=APIError thread=hermes-gateway_1:140454785955520 provider=groq base_url=https://api.groq.com/openai/v1 model=openai/gpt-oss-20b summary=Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools
+2026-11-29 22:53:39,829 ERROR [local-a52d402a2ab9fe7ec8b8476219514d2fdc0d64ddde166dc8828ac1137d7be763] agent.conversation_loop: API call failed after 3 retries. Tool call validation failed: tool call validation failed: attempted to call tool 'search_files' which was not in request.tools | provider=groq model=openai/gpt-oss-20b msgs=10 tokens=~3,921
+2026-11-29 22:53:40,309 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=1 parent_name=docker-init loadavg_1m=0.31

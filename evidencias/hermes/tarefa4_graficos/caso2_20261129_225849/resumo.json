@@ -1,0 +1,22 @@
+{
+  "plataforma": "hermes",
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "tarefa": "tarefa4_graficos",
+  "caso": "caso2",
+  "codigo_saida": "0",
+  "concluiu": true,
+  "saidas_ok": true,
+  "dados_intactos": true,
+  "requisicoes": 5,
+  "tokens_entrada": 20235,
+  "tokens_saida": 748,
+  "tokens_raciocinio": "",
+  "tokens_cache": 10752,
+  "erros_429": 2,
+  "erros_413": 0,
+  "bloqueios_ou_exec_falho": 2,
+  "duracao_s": "21.6",
+  "evidencias": "evidencias/hermes/tarefa4_graficos/caso2_20261129_225849",
+  "resposta_final": "Gráficos: 4/4 gravados em saidas/graficos Verificação: 21/21 OK Não vejo imagens; a conferência visual cabe a uma pessoa."
+}
